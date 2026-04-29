@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kriti Sundar Roy | Full Stack Web Developer</title>
+    
+    <!-- External Assets -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <script src="https://cloudflare.com"></script>
+    <script src="https://cloudflare.com"></script>
+
+    <style>
+        :root {
+            --bg: #0b0e11;
+            --card-bg: #15191e;
+            --accent: #007aff;
+            --accent-glow: rgba(0, 122, 255, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --border: #222933;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+
+        /* --- Navigation --- */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 25px 8%; position: fixed; width: 100%; top: 0; z-index: 1000; background: rgba(11, 14, 17, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+        .logo { font-weight: 800; font-size: 1.4rem; letter-spacing: -1px; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; margin-left: 30px; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- Global Layouts --- */
+        section { padding: 100px 8%; }
+        .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 50px; text-align: center; }
+        .accent-text { color: var(--accent); }
+
+        /* --- Hero Section --- */
+        .hero { min-height: 100vh; display: flex; align-items: center; gap: 50px; padding-top: 120px; }
+        .hero-content { flex: 1.2; }
+        .hero-image { flex: 0.8; position: relative; }
+        .hero-image img { width: 100%; border-radius: 30px; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .badge { background: var(--accent-glow); color: var(--accent); padding: 8px 16px; border-radius: 50px; font-weight: 700; font-size: 0.8rem; display: inline-block; margin-bottom: 20px; }
+        h1 { font-size: clamp(3rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 25px; }
+
+        /* --- About & Skills --- */
+        .about-container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; }
+        .skill-tag { background: var(--card-bg); padding: 12px; border-radius: 12px; border: 1px solid var(--border); text-align: center; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .skill-tag:hover { border-color: var(--accent); background: var(--accent-glow); transform: translateY(-5px); }
+
+        /* --- Projects --- */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .project-card { background: var(--card-bg); border-radius: 24px; border: 1px solid var(--border); overflow: hidden; transition: 0.4s; }
+        .project-card:hover { border-color: var(--accent); transform: translateY(-10px); }
+        .project-info { padding: 30px; }
+        .project-info h3 { margin-bottom: 12px; font-size: 1.5rem; }
+        .project-info p { color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem; }
+        .tech-pill { font-size: 0.75rem; background: rgba(255,255,255,0.05); padding: 5px 12px; border-radius: 5px; margin-right: 5px; }
+
+        /* --- Contact Section --- */
+        .contact-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; background: var(--card-bg); padding: 60px; border-radius: 30px; border: 1px solid var(--border); }
+        .contact-info h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .social-icons { margin-top: 30px; display: flex; gap: 20px; }
+        .social-icons a { font-size: 1.5rem; color: var(--text-secondary); transition: 0.3s; }
+        .social-icons a:hover { color: var(--accent); transform: scale(1.2); }
+
+        form { display: grid; gap: 20px; }
+        input, textarea { background: #0f1216; border: 1px solid var(--border); padding: 15px; border-radius: 12px; color: white; outline: none; font-family: inherit; }
+        input:focus, textarea:focus { border-color: var(--accent); }
+        .submit-btn { background: var(--accent); color: white; border: none; padding: 15px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .submit-btn:hover { box-shadow: 0 10px 20px var(--accent-glow); opacity: 0.9; }
+
+        @media (max-width: 900px) {
+            .hero, .about-container, .contact-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-image { display: none; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">KRITI ROY</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Work</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">AVAILABLE FOR WORK</div>
+            <h1>I’m <span class="accent-text">Kriti Roy</span>,<br>a Full Stack Web Developer.</h1>
+            <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 40px;">I specialize in building scalable web architectures and intuitive user experiences that drive business growth.</p>
+            <a href="#contact" class="submit-btn" style="text-decoration: none; padding: 15px 40px;">Let's Talk →</a>
+        </div>
+        <div class="hero-image">
+            <img src="Abcd.jpeg" alt="Kriti Sundar Roy">
+        </div>
+    </section>
+
+    <!-- About & Skills Section -->
+    <section id="about">
+        <div class="about-container">
+            <div>
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">About Me</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">
+I am a Computer Science and Engineering (CSE) student with a strong interest in Artificial Intelligence and web development. I enjoy building practical projects and continuously improving my skills. I am focused on creating smart, user-friendly applications and growing as a future AI engineer.
+</p>
+                <p style="color: var(--text-secondary);">Whether it's a complex cloud-based backend or a pixel-perfect frontend, I deliver solutions that are clean, fast, and secure.</p>
+            </div>
+            <div id="skills">
+                <h3 style="margin-bottom: 20px;">Tech Stack</h3>
+                <div class="skills-grid">
+                    <div class="skill-tag">JavaScript</div>
+                    <div class="skill-tag">React.js</div>
+                    <div class="skill-tag">Node.js</div>
+                    <div class="skill-tag">Python</div>
+                    <div class="skill-tag">PostgreSQL</div>
+                    <div class="skill-tag">MongoDB</div>
+                    <div class="skill-tag">AWS</div>
+                    <div class="skill-tag">Tailwind</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Selected <span class="accent-text">Projects</span></h2>
+        <div class="project-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-info">
+                    <span class="accent-text" style="font-weight: 700; font-size: 0.8rem;">FINTECH SOLUTION</span>
+                    <h3>SaaS Payment Dashboard</h3>
+                    <p>Built a secure financial dashboard with real-time transaction monitoring and Stripe API integration.</p>
+                    <div style="margin-bottom: 20px;">
+                        <span class="tech-pill">React</span><span class="tech-pill">Node.js</span><span class="tech-pill">Redis</span>
+                    </div>
+                    <a href="#" style="color: var(--accent); font-weight: 700; text-decoration: none;">View Case Study →</a>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-info">
+                    <span class="accent-text" style="font-weight: 700; font-size: 0.8rem;">ECOMMERCE</span>
+                    <h3>Headless Commerce Hub</h3>
+                    <p>A high-performance headless shop using Next.js and Shopify API, achieving sub-second load times.</p>
+                    <div style="margin-bottom: 20px;">
+                        <span class="tech-pill">Next.js</span><span class="tech-pill">TypeScript</span><span class="tech-pill">GraphQL</span>
+                    </div>
+                    <a href="#" style="color: var(--accent); font-weight: 700; text-decoration: none;">View Case Study →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Let's build<br>the <span class="accent-text">future</span>.</h2>
+                <p style="color: var(--text-secondary);">Currently open to new projects and full-time opportunities. Drop a message or find me on socials.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <form id="contact-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <textarea rows="5" placeholder="Tell me about your project..." required></textarea>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+        
+    </section>
+
+    <script>
+        // GSAP Scroll Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from(".hero-content", { opacity: 0, x: -100, duration: 1.2, ease: "power4.out" });
+        gsap.from(".hero-image", { opacity: 0, x: 100, duration: 1.2, delay: 0.2, ease: "power4.out" });
+
+        gsap.from(".project-card", {
+            scrollTrigger: { trigger: ".project-grid", start: "top 80%" },
+            opacity: 0,
+            y: 50,
+            stagger: 0.2,
+            duration: 1
+        });
+
+        gsap.from(".skill-tag", {
+            scrollTrigger: { trigger: ".skills-grid", start: "top 90%" },
+            opacity: 0,
+            scale: 0.5,
+            stagger: 0.1,
+            duration: 0.5
+        });
+
+        // Form Submit Handler
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Thanks, Kriti has received your message!");
+        });
+    </script>
+    <footer id="contact" style="background-color: #0b0e11; color: #ffffff; padding: 80px 8% 40px; border-top: 1px solid #222933; font-family: 'Plus Jakarta Sans', sans-serif;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin-bottom: 50px;">
+        
+        <!-- Column 1: Branding -->
+        <div style="flex: 1; min-width: 280px;">
+            <h2 style="font-weight: 800; font-size: 1.6rem; margin-bottom: 20px; color: #ffffff; letter-spacing: -1px;">KRITI ROY</h2>
+            <p style="color: #94a3b8; line-height: 1.7; font-size: 1rem; max-width: 320px;">
+                CSE Student & AI Enthusiast focused on building intelligent web solutions and practical digital products.
+            </p>
+        </div>
+        
+        <!-- Column 2: Navigation -->
+        <div style="flex: 0.5; min-width: 160px;">
+            <h4 style="margin-bottom: 25px; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1.5px; color: #ffffff; opacity: 0.6;">Quick Links</h4>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <a href="#about" style="color: #94a3b8; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#007aff'" onmouseout="this.style.color='#94a3b8'">About Me</a>
+                <a href="#projects" style="color: #94a3b8; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#007aff'" onmouseout="this.style.color='#94a3b8'">Projects</a>
+                <a href="#skills" style="color: #94a3b8; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#007aff'" onmouseout="this.style.color='#94a3b8'">Tech Stack</a>
+            </div>
+        </div>
+
+        <!-- Column 3: Contact Details -->
+        <div style="flex: 1; min-width: 280px;">
+            <h4 style="margin-bottom: 25px; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1.5px; color: #ffffff; opacity: 0.6;">Contact Way</h4>
+            
+            <!-- Gmail -->
+            <a href="kritiroy400@gmail.com" style="display: flex; align-items: center; gap: 12px; color: #94a3b8; text-decoration: none; margin-bottom: 18px; transition: 0.3s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#94a3b8'">
+                <div style="width: 35px; height: 35px; background: #15191e; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 1px solid #222933;">
+                    <i class="fas fa-envelope" style="color: #007aff;"></i>
+                </div>
+                <span>kritiroy400@gmail.com</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="www.linkedin.com/in/kriti-sundar-roy-61b7222b3" target="_blank" style="display: flex; align-items: center; gap: 12px; color: #94a3b8; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#94a3b8'">
+                <div style="width: 35px; height: 35px; background: #15191e; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 1px solid #222933;">
+                    <i class="fab fa-linkedin" style="color: #007aff;"></i>
+                </div>
+                <span>www.linkedin.com/in/kriti-sundar-roy-61b7222b3</span>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Bottom Copyright -->
+    <div style="border-top: 1px solid #222933; padding-top: 30px; text-align: center; color: #4b5563; font-size: 0.85rem;">
+        &copy; <script>document.write(new Date().getFullYear())</script> Kriti Sundar Roy. Built with passion for technology.
+    </div>
+</footer>
+
+</body>
+</html>
